@@ -20,7 +20,7 @@ app.use(
     origin(origin, callback) {
       // No Origin header: same-origin, curl, or server-to-server call.
       if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-      return callback(new Error('Not allowed by CORS'));
+      return callback(null, false);
     },
   })
 );
