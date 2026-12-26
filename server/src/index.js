@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 
@@ -6,7 +7,23 @@ const applicationRoutes = require('./routes/applicationRoutes');
 
 const app = express();
 
-app.use(cors()); // allows the React frontend (a different origin in dev) to call this API
+// CORS: only origins listed in CORS_ORIGIN (comma-separated) may call this API
+// from a browser. Defaults to the local Vite dev server, so an unset variable
+// never means "allow every origin".
+const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      // No Origin header: same-origin, curl, or server-to-server call.
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(new Error('Not allowed by CORS'));
+    },
+  })
+);
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
