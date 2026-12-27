@@ -127,3 +127,7 @@ MIT
 - - API: Vercel serverless (server/api/index.js)
   - - Database: Supabase Postgres (session pooler)
     - 
+
+
+Production URL: https://job-tracker-delta-eosin.vercel.app
+API URL: https://job-tracker-api-chi.vercel.app
