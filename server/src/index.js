@@ -40,6 +40,11 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => console.log(`Job tracker API listening on port ${PORT}`));
+
+// Only bind a port when this file is the entry point. On a serverless host
+// (Vercel) the app is imported by api/index.js and the platform calls it.
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`Job tracker API listening on port ${PORT}`));
+}
 
 module.exports = app;
