@@ -119,3 +119,11 @@ Tests cover the authentication service (password hashing, JWT signing/verificati
 ## License
 
 MIT
+
+
+## Deployment
+
+- Frontend: Vercel (client/)
+- - API: Vercel serverless (server/api/index.js)
+  - - Database: Supabase Postgres (session pooler)
+    - 
